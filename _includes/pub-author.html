@@ -1,12 +1,13 @@
 {%- comment -%}
 One publication author as a schema.org Person.
 Usage: {%- include pub-author.html author=author -%}
-The site owner gets the IRI that foaf.rdf already defines (foaf.rdf#me), plus sameAs
-to ORCID and DBLP, so every paper links to one person node instead of a blank node.
+The site owner (any spelling in _data/person.yml) gets the person IRI that foaf.rdf
+defines, plus sameAs to ORCID and DBLP, so every paper links to one person node.
 {%- endcomment -%}
-{%- if include.author == site.author.name or include.author == "S. Bischof" -%}
-<span property="author" typeof="Person" resource="{{ '/foaf.rdf#me' | absolute_url }}"><span property="name">{{- include.author -}}</span>
-{%- for _s in site.social.links -%}{%- if _s contains "orcid.org" or _s contains "dblp.org" -%}<link property="sameAs" href="{{ _s }}" />{%- endif -%}{%- endfor -%}
+{%- assign _p = site.data.person -%}
+{%- if include.author == _p.name or _p.name_variants contains include.author -%}
+<span property="author" typeof="Person" resource="{{ _p.id | absolute_url }}"><span property="name">{{- include.author -}}</span>
+{%- for _s in _p.same_as -%}{%- if _s contains "orcid.org" or _s contains "dblp.org" -%}<link property="sameAs" href="{{ _s }}" />{%- endif -%}{%- endfor -%}
 </span>
 {%- else -%}
 <span property="author" typeof="Person"><span property="name">{{- include.author -}}</span></span>

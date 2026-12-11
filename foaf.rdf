@@ -1,26 +1,46 @@
+---
+layout: null
+---
+{%- assign p = site.data.person -%}
 <?xml version="1.0" encoding="utf-8" ?>
-<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" 
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" 
-  xmlns:foaf="http://xmlns.com/foaf/0.1/" 
-  xmlns:owl="http://www.w3.org/2002/07/owl#" 
-  xml:base="http://stefanbischof.at/foaf.rdf"
+<!-- Person data comes from _data/person.yml (shared with the home page JSON-LD and the
+     publication RDFa). The foaf:knows list below is maintained by hand. -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:foaf="http://xmlns.com/foaf/0.1/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xml:base="{{ '/foaf.rdf' | absolute_url }}"
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#">
-  
+
   <foaf:PersonalProfileDocument rdf:about="">
     <foaf:maker rdf:resource="#me"/>
     <foaf:primaryTopic rdf:resource="#me"/>
   </foaf:PersonalProfileDocument>
 
   <foaf:Person rdf:ID="me">
-    <foaf:name>Stefan Bischof</foaf:name>
-    <foaf:firstName>Stefan</foaf:firstName>
-    <foaf:surname>Bischof</foaf:surname>
-    <foaf:title>Dr</foaf:title>
-    <foaf:homepage rdf:resource="https://www.stefanbischof.at/"/>
-    <owl:differentFrom rdf:resource="https://dblp.org/pers/b/Bischof_0001:Stefan" />
-    <owl:differentFrom rdf:resource="https://dblp.org/pers/b/Bischof_0003:Stefan"/>
-    <owl:sameAs rdf:resource="https://dblp.org/pers/b/Bischof_0002:Stefan" rdfs:seeAlso="https://dblp.org/pers/xr/b/Bischof_0002:Stefan.rdf" />
+    <foaf:name>{{ p.name | xml_escape }}</foaf:name>
+    <foaf:givenName>{{ p.given_name | xml_escape }}</foaf:givenName>
+    <foaf:familyName>{{ p.family_name | xml_escape }}</foaf:familyName>
+    <foaf:title>{{ p.honorific_prefix | xml_escape }}</foaf:title>
+    <foaf:homepage rdf:resource="{{ '/' | absolute_url }}"/>
+    <foaf:mbox rdf:resource="mailto:{{ p.email | xml_escape }}"/>
+{%- for _id in p.legacy_ids %}
+    <owl:sameAs rdf:resource="{{ _id | xml_escape }}"/>
+{%- endfor %}
+{%- for _s in p.same_as %}
+  {%- if _s contains "orcid.org" or _s contains "dblp.org" %}
+    <owl:sameAs rdf:resource="{{ _s | xml_escape }}"/>
+  {%- else %}
+    <foaf:page rdf:resource="{{ _s | xml_escape }}"/>
+  {%- endif %}
+{%- endfor %}
+{%- for _h in p.dblp_homonyms %}
+    <owl:differentFrom rdf:resource="{{ _h | xml_escape }}"/>
+{%- endfor %}
+    <foaf:workplaceHomepage rdf:resource="{{ p.works_for.url | xml_escape }}"/>
+    <foaf:workplaceHomepage rdf:resource="{{ p.affiliation.url | xml_escape }}"/>
+    <foaf:schoolHomepage rdf:resource="{{ p.alumni_of.url | xml_escape }}"/>
 
     <foaf:knows>
       <foaf:Person rdf:about="http://www.polleres.net/foaf.rdf#me">
@@ -135,13 +155,6 @@
 
     <foaf:knows>
       <foaf:Person>
-        <foaf:name>Thomas Eiter</foaf:name>
-        <foaf:homepage rdf:resource="http://www.kr.tuwien.ac.at/staff/eiter/"/>
-      </foaf:Person>
-    </foaf:knows>
-
-    <foaf:knows>
-      <foaf:Person>
         <foaf:name>Sheila Kinsella</foaf:name>
       </foaf:Person>
     </foaf:knows>
@@ -166,10 +179,6 @@
         <foaf:homepage rdf:resource="http://www.umbrich.net/" />
       </foaf:Person>
     </foaf:knows>
-
-    <foaf:workplaceHomepage> 
-      <foaf:Document rdf:about="http://www.siemens.at" />
-    </foaf:workplaceHomepage>
 
   </foaf:Person>
   

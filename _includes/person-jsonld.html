@@ -1,0 +1,29 @@
+{%- comment -%}
+Home page JSON-LD: a ProfilePage whose mainEntity is the site owner, with the same IRI
+the publication RDFa and foaf.rdf use. Data: _data/person.yml.
+jekyll-seo-tag still emits its own WebSite node; sameAs now lives here, on the Person.
+{%- endcomment -%}
+{%- assign p = site.data.person -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": {{ "/" | absolute_url | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ p.id | absolute_url | jsonify }},
+    "name": {{ p.name | jsonify }},
+    "givenName": {{ p.given_name | jsonify }},
+    "familyName": {{ p.family_name | jsonify }},
+    "honorificPrefix": {{ p.honorific_prefix | jsonify }},
+    "jobTitle": {{ p.job_title | jsonify }},
+    "email": {{ "mailto:" | append: p.email | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "worksFor": { "@type": "Organization", "name": {{ p.works_for.name | jsonify }}, "url": {{ p.works_for.url | jsonify }} },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": {{ p.affiliation.name | jsonify }}, "url": {{ p.affiliation.url | jsonify }} },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ p.alumni_of.name | jsonify }}, "url": {{ p.alumni_of.url | jsonify }} },
+    "sameAs": {{ p.same_as | jsonify }}
+  }
+}
+</script>

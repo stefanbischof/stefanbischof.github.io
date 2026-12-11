@@ -2,22 +2,14 @@
 title: Stefan Bischof - Knowledge Graph Researcher
 email: stefan@stefanbischof.at
 description: > # this means to ignore newlines until "baseurl:"
-  Research scientist at Siemens AG Österreich. External lecturer at FH Krems. interested in (Industrial) Knowledge Graphs and semantic modelling.
+  Senior research scientist at Siemens AG Österreich and lecturer at IMC Krems, working on industrial knowledge graphs and semantic modelling.
 baseurl: "" # the subpath of your site, e.g. /blog/
 url: "https://www.stefanbischof.at" # the base hostname & protocol for your site
 github_username:  stefanbischof
 author:
   name: Stefan Bischof
-social:
-  name: Stefan Bischof
-  links:
-    - https://github.com/stefanbischof
-    - https://linkedin.com/in/stefanbischof
-    - https://dblp.org/pid/40/3609-2.html
-    - https://scholar.google.com/citations?user=U8wSrHwAAAAJ
-    - https://orcid.org/0000-0001-9521-8907
-    - https://www.scopus.com/authid/detail.uri?authorId=6701506511
-    - https://www.semanticscholar.org/author/Stefan-Bischof/143877076
+# Profile links live in _data/person.yml (sameAs on the Person). No `social:` block here:
+# jekyll-seo-tag would put those links as sameAs on the WebSite node, which is wrong.
 webmaster_verifications:
   google: uCs0oiMeUVzn9UBXLcNZXLddVbmM7oOy408K8tzeFbw
 

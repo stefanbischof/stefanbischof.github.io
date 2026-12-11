@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="{{ "/css/style.css" | prepend: site.baseurl }}" />
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
   <link rel="me" href="https://mastodon.social/@stebis" />
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}" />
+  <link rel="meta" type="application/rdf+xml" title="FOAF" href="{{ "/foaf.rdf" | absolute_url }}" />
 
   {% unless page.layout == "publication" %}{% seo title=false %}{% endunless %}
+  {% if page.url == "/" %}{% include person-jsonld.html %}{% endif %}
 </head>

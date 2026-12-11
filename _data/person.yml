@@ -1,0 +1,38 @@
+# Single source for the site owner as a person node. Used by:
+#   _includes/person-jsonld.html  (home page JSON-LD, schema.org ProfilePage/Person)
+#   _includes/pub-author.html     (RDFa author links on every publication)
+#   foaf.rdf                      (FOAF profile; same IRI)
+# The IRI is the one foaf.rdf has defined since 2010, now under https://www.
+id: /foaf.rdf#me
+legacy_ids:
+  - http://stefanbischof.at/foaf.rdf#me   # the IRI foaf.rdf actually minted (old xml:base)
+name: Stefan Bischof
+name_variants: ["S. Bischof"]              # spellings used in author lists
+given_name: Stefan
+family_name: Bischof
+honorific_prefix: Dr
+job_title: Senior Research Scientist
+email: stefan@stefanbischof.at
+works_for:
+  name: Siemens AG Österreich
+  url: https://www.siemens.at/
+affiliation:
+  name: IMC Krems University of Applied Sciences
+  url: https://www.imc.ac.at/
+alumni_of:
+  name: TU Wien
+  url: https://www.tuwien.ac.at/
+# Profiles identifying this person (schema:sameAs on the Person, not on the website).
+same_as:
+  - https://orcid.org/0000-0001-9521-8907
+  - https://dblp.org/pid/40/3609-2
+  - https://scholar.google.com/citations?user=U8wSrHwAAAAJ
+  - https://www.semanticscholar.org/author/Stefan-Bischof/143877076
+  - https://www.scopus.com/authid/detail.uri?authorId=6701506511
+  - https://github.com/stefanbischof
+  - https://linkedin.com/in/stefanbischof
+  - https://mastodon.social/@stebis
+# DBLP homonyms (owl:differentFrom in foaf.rdf); checked against sparql.dblp.org 11.12.2026
+dblp_homonyms:
+  - https://dblp.org/pid/40/3609-1
+  - https://dblp.org/pid/40/3609-3
