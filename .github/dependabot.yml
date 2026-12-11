@@ -1,0 +1,14 @@
+# Gemfile.lock only affects local builds: the legacy GitHub Pages build uses its own
+# pinned environment (https://pages.github.com/versions/). Review bumps of the
+# github-pages gem against that page before merging, so local stays close to production.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      gems:
+        patterns:
+          - "*"
