@@ -1,0 +1,18 @@
+{%- comment -%}
+The venue of a publication as a typed schema.org node instead of a string literal.
+Usage: {%- include pub-venue.html pub=pub -%}  (renders the name only, no surrounding markup)
+- journal: isPartOf a Periodical
+- conference / workshop / poster: publication, a PublicationEvent (venue strings name events, not proceedings)
+- thesis: sourceOrganization, a CollegeOrUniversity
+- other: isPartOf a CreativeWork (e.g. a working-paper series)
+{%- endcomment -%}
+{%- assign _c = include.pub.category -%}
+{%- if _c == "journal" -%}
+<span property="isPartOf" typeof="Periodical"><span property="name">{{- include.pub.venue -}}</span></span>
+{%- elsif _c == "conference" or _c == "workshop" or _c == "poster" -%}
+<span property="publication" typeof="PublicationEvent"><span property="name">{{- include.pub.venue -}}</span></span>
+{%- elsif _c == "thesis" -%}
+<span property="sourceOrganization" typeof="CollegeOrUniversity"><span property="name">{{- include.pub.venue -}}</span></span>
+{%- else -%}
+<span property="isPartOf" typeof="CreativeWork"><span property="name">{{- include.pub.venue -}}</span></span>
+{%- endif -%}

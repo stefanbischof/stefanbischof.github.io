@@ -1,0 +1,25 @@
+{%- comment -%}
+One publication link with the schema.org property that matches what it points to.
+Usage: {%- include pub-link.html link=link -%}
+- DOI: identifier, and sameAs (the DOI resolves to the work itself)
+- slides / video: subjectOf a typed presentation or video (they present the work)
+- code / ontology: no property (no schema.org term relates them honestly)
+- any other .pdf: encoding, a MediaObject (a file of the work, not the work)
+- anything else (arXiv, SSRN, handle, patent registers): sameAs, a reference page
+  identifying the work. Note: schema:sameAs is weaker than owl:sameAs.
+{%- endcomment -%}
+{%- assign _lab = include.link.label | downcase -%}
+{%- assign _ext = include.link.url | split: '?' | first | split: '.' | last | downcase -%}
+{%- if _lab == "doi" -%}
+<a property="identifier sameAs" href="{{ include.link.url }}">{{ include.link.label }}</a>
+{%- elsif _lab contains "slides" -%}
+<a property="subjectOf" typeof="PresentationDigitalDocument" href="{{ include.link.url }}">{{ include.link.label }}</a>
+{%- elsif _lab == "video" -%}
+<a property="subjectOf" typeof="VideoObject" href="{{ include.link.url }}">{{ include.link.label }}</a>
+{%- elsif _lab == "code" or _lab == "ontology" -%}
+<a href="{{ include.link.url }}">{{ include.link.label }}</a>
+{%- elsif _ext == "pdf" -%}
+<a property="encoding" typeof="MediaObject" href="{{ include.link.url }}"><meta property="encodingFormat" content="application/pdf" />{{ include.link.label }}</a>
+{%- else -%}
+<a property="sameAs" href="{{ include.link.url }}">{{ include.link.label }}</a>
+{%- endif -%}
