@@ -2,7 +2,7 @@
 Include zur Ausgabe einer einzelnen Publikation (pub-Objekt als Parameter übergeben)
 Verwendung: {%- include publication.html pub=pub -%}
 {%- endcomment -%}
-<div vocab="https://schema.org/"
+<div role="listitem" vocab="https://schema.org/"
   typeof="{%- if include.pub.category == 'thesis' -%}Thesis{%- elsif include.pub.category == 'patent' -%}CreativeWork{%- else -%}ScholarlyArticle{%- endif -%}"
   resource="{{ include.pub.url | absolute_url }}">{%- if include.pub.authors -%}{%- for author in
   include.pub.authors -%}{%- include pub-author.html author=author -%}{%- unless forloop.last %}, {% endunless -%}{%

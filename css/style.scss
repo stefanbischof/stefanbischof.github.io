@@ -161,6 +161,19 @@ body > header {
         font-weight: 400;                     // less weight needed at display sizes
         a { font-weight: 500; }
     }
+    // Home page: the masthead name is the page's <h1> (one per page, for screen
+    // readers and agents). Neutralise the global h1 rules so it keeps the masthead look.
+    h1 {
+        display: inline;
+        font: inherit;
+        font-variation-settings: inherit;
+        letter-spacing: inherit;
+        line-height: inherit;
+        text-wrap: inherit;
+        margin: 0;
+        padding: 0;
+        &::before, &::after { display: none; }
+    }
 }
 h1, h2, h3 {
     padding: 0;
