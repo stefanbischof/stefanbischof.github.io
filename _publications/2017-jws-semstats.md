@@ -10,6 +10,8 @@ authors:
 year: 2017
 venue: "Journal of Web Semantics: Special Issue on Semantic Statistics"
 category: journal
+selected: true
+venue_short: "Journal of Web Semantics"
 links:
   - label: DOI
     url: https://doi.org/10.1016/j.websem.2017.09.003

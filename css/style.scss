@@ -924,14 +924,33 @@ figure[id^="lis:"] > figcaption {
 }
 
 /* ---------------------------------------------------------------
-   .lead — opening credo. Italic at a size large enough to lead
-   the page. No custom margins: relies on the baseline-pseudo
-   rhythm so it doesn't stack with adjacent margins.
+   Home masthead — the name is the one dominant element; the
+   tagline drops to its own quieter line instead of competing at
+   the same size beside it.
+   --------------------------------------------------------------- */
+body > header.big {
+    @include font-size($big-scale, 3);
+    line-height: $baseline * 2;
+    &::after { display: none; }    // the lead's own strut supplies the gap
+    .sep { display: none; }
+    .tagline {
+        display: block;
+        @include font-size($big-scale, 1);
+        line-height: $baseline;
+        color: #786870;
+        font-variation-settings: "opsz" 20;
+    }
+}
+
+/* ---------------------------------------------------------------
+   .lead — one plain sentence on what the work is. Roman, one step
+   above body size, so it reads as text rather than as a slogan.
+   No custom margins: relies on the baseline-pseudo rhythm.
    --------------------------------------------------------------- */
 .lead {
-    font-style: italic;
-    font-size: 1.5rem;
-    line-height: $baseline * 1.5;
+    font-style: normal;
+    @include font-size($big-scale, 1);
+    line-height: $baseline * 1.25;
     color: inherit;
     max-width: 36rem;
     text-wrap: balance;
@@ -953,6 +972,16 @@ figure[id^="lis:"] > figcaption {
     // Warm-shifted from the cool #678 to harmonise with the #403830 ink palette.
     color: #786870;
 }
+// The site owner in publication author lists.
+span.me { font-weight: 600; }
+
+/* Home page: compact selected-publications list (title. venue, year). */
+ul.selected-pubs li {
+    list-style: none;
+    margin-left: 0;
+    & + li { margin-top: $baseline / 2; }
+}
+ul.selected-pubs .venue { color: #786870; }
 @media only screen and (max-width: 40rem) {
     html { font-size: 0.9rem; line-height: $baseline*0.8;}
 }
@@ -975,7 +1004,13 @@ figure[id^="lis:"] > figcaption {
             @include font-size($small-scale, 3);
 	    line-height: 2rem;
 	    padding-top: $baseline;
+	    padding-bottom: $baseline;
+	    .tagline { @include font-size($small-scale, 1); }
 	}
+    }
+    .lead {
+        @include font-size($small-scale, 1);
+        line-height: $baseline * 1.25;
     }
     h1 {
 	@include font-size($small-scale, 2);
@@ -1101,6 +1136,7 @@ details[open] > summary::before {
         text-shadow: $dark-bg 0.1rem 0 0, $dark-bg -0.1rem 0 0;
     }
     body > header a { color: inherit; text-shadow: none; }
+    body > header.big .tagline, ul.selected-pubs .venue { color: $dark-ink-soft; }
 
     hr { border-color: $dark-rule; }
 

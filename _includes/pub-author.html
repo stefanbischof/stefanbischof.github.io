@@ -6,7 +6,7 @@ defines, plus sameAs to ORCID and DBLP, so every paper links to one person node.
 {%- endcomment -%}
 {%- assign _p = site.data.person -%}
 {%- if include.author == _p.name or _p.name_variants contains include.author -%}
-<span property="author" typeof="Person" resource="{{ _p.id | absolute_url }}"><span property="name">{{- include.author -}}</span>
+<span class="me" property="author" typeof="Person" resource="{{ _p.id | absolute_url }}"><span property="name">{{- include.author -}}</span>
 {%- for _s in _p.same_as -%}{%- if _s contains "orcid.org" or _s contains "dblp.org" -%}<link property="sameAs" href="{{ _s }}" />{%- endif -%}{%- endfor -%}
 </span>
 {%- else -%}

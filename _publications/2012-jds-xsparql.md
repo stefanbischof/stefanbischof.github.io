@@ -10,6 +10,8 @@ authors:
 year: 2012
 venue: "Journal on Data Semantics"
 category: journal
+selected: true
+venue_short: "Journal on Data Semantics"
 links:
   - label: DOI
     url: https://dx.doi.org/10.1007/s13740-012-0008-7
