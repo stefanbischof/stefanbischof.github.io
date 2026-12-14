@@ -484,8 +484,7 @@ section.abstract [property="abstract"] {
 .content a[data-reference-type],
 .content a[role="doc-biblioref"],
 .content a[role="doc-noteref"] {
-    background-image: none;
-    text-shadow: none;
+    text-decoration-line: none;
     color: $highlight;
 }
 
@@ -559,11 +558,25 @@ i .caps, i abbr.caps,
 section.abstract .caps, section.abstract abbr.caps {
     font-style: normal;
 }
+// Links: a native underline, thin and set slightly below the baseline, in the
+// accent colour. Link text has the body colour, so the underline is the only
+// cue that this is a link (WCAG 1.4.1) - keep it clearly visible, make it
+// lighter by thickness, not by paleness. Browsers skip descenders on their
+// own (text-decoration-skip-ink: auto), which replaces the old gradient +
+// text-shadow trick. Hover and keyboard focus thicken the line.
 a {
-text-decoration: none;
 color: #333;
-background-image: linear-gradient(to top, transparent 0%, $highlight 1%, $highlight 5%, transparent 8%);
-text-shadow: white 0.1rem 0px 0px, white -0.1rem 0px 0px;
+text-decoration-line: underline;
+text-decoration-color: $highlight;
+text-decoration-thickness: 0.06em;
+text-underline-offset: 0.2em;
+&:hover, &:focus-visible { text-decoration-thickness: 0.12em; }
+}
+// Lists whose items are links (selected publications, media): the context
+// already says "link", so the underline only appears on hover and focus.
+ul.link-list a {
+    text-decoration-line: none;
+    &:hover, &:focus-visible { text-decoration-line: underline; }
 }
 hr {
 clear: both;
@@ -987,13 +1000,10 @@ body > header.big {
 // The site owner in publication author lists.
 span.me { font-weight: 600; }
 
-/* Home page: compact selected-publications list (title. venue, year). */
-ul.selected-pubs li {
-    list-style: none;
-    margin-left: 0;
-    & + li { margin-top: $baseline / 2; }
-}
-ul.selected-pubs .venue { color: #786870; }
+/* Home page: selected publications. A plain list like the sidebar lists
+   (default li: circle marker, no gap between items); every entry has the same
+   shape - title, then venue and year on a line of their own. */
+ul.selected-pubs .venue { color: #786870; font-style: italic; }
 @media only screen and (max-width: 40rem) {
     html { font-size: 0.9rem; line-height: $baseline*0.8;}
 }
@@ -1051,8 +1061,7 @@ ul.selected-pubs .venue { color: #786870; }
         letter-spacing: 0.05em;
         font-size: 0.9rem;
         color: #999;
-        background-image: none;
-        text-shadow: none;
+        text-decoration-line: none;
         &:hover { color: $highlight; }
     }
 }
@@ -1143,11 +1152,9 @@ details[open] > summary::before {
 
     a {
         color: $dark-ink;
-        background-image: linear-gradient(to top,
-            transparent 0%, $dark-accent 1%, $dark-accent 5%, transparent 8%);
-        text-shadow: $dark-bg 0.1rem 0 0, $dark-bg -0.1rem 0 0;
+        text-decoration-color: $dark-accent;
     }
-    body > header a { color: inherit; text-shadow: none; }
+    body > header a { color: inherit; }
     body > header.big .tagline, ul.selected-pubs .venue { color: $dark-ink-soft; }
 
     hr { border-color: $dark-rule; }

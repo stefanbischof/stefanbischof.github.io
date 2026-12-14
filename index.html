@@ -65,9 +65,9 @@ and renders as a visible space before the first word.
         {%- comment -%} Mark a paper with `selected: true` (and optionally
         `venue_short:`) in its front matter to list it here. {%- endcomment -%}
         {% assign selected = site.publications | where: "selected", true | sort: "year" | reverse %}
-        <ul class="selected-pubs">
+        <ul class="selected-pubs link-list">
             {%- for pub in selected %}
-            <li><a href="{{ pub.url }}">{{ pub.title }}</a>. <span class="venue">{% if pub.venue_short %}{{ pub.venue_short }}{% else %}{{ pub.venue }}{% endif %}, {{ pub.year }}</span></li>
+            <li><a href="{{ pub.url }}">{{ pub.title }}</a><br><span class="venue">{% if pub.venue_short %}{{ pub.venue_short }}{% else %}{{ pub.venue }}{% endif %}, {{ pub.year }}</span></li>
             {%- endfor %}
         </ul>
 
@@ -114,7 +114,7 @@ and renders as a visible space before the first word.
         </ul>
 
         <h2>Media</h2>
-        <ul>
+        <ul class="link-list">
             <li><a href="https://tdengine.com/enabling-industrial-ai-how-siemens-and-ait-leverage-tdengine-and-ontop-to-help-tcg-unitech-boost-productivity-and-efficiency/">Enabling Industrial AI at Siemens</a></li>
             <li><a href="https://industriemagazin.at/artikel/fill-siemens-vw-wie-die-industrie-an-einem-europaeischen-daten-standard-schraubt/">European data standards in industry</a>
                 (German)</li>
