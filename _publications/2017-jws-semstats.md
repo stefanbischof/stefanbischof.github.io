@@ -12,9 +12,8 @@ venue: "Journal of Web Semantics: Special Issue on Semantic Statistics"
 category: journal
 selected: true
 venue_short: "Journal of Web Semantics"
+doi: 10.1016/j.websem.2017.09.003
 links:
-  - label: DOI
-    url: https://doi.org/10.1016/j.websem.2017.09.003
   - label: Preprint
     url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3199313
 abstract: |

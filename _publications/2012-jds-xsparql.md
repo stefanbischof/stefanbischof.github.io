@@ -12,9 +12,8 @@ venue: "Journal on Data Semantics"
 category: journal
 selected: true
 venue_short: "Journal on Data Semantics"
+doi: 10.1007/s13740-012-0008-7
 links:
-  - label: DOI
-    url: https://dx.doi.org/10.1007/s13740-012-0008-7
   - label: PDF
     url: /pdf/jds2012-xsparql.pdf
 abstract: |

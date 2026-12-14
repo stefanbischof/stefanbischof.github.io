@@ -6,9 +6,8 @@ authors:
 year: 2012
 venue: Extended Semantic Web Conference
 category: conference
+doi: 10.1007/978-3-642-30284-8_67
 links:
-  - label: DOI
-    url: https://dx.doi.org/10.1007/978-3-642-30284-8_67
   - label: PDF
     url: /pdf/bisc-2012-phd.pdf
 abstract: |

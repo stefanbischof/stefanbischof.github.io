@@ -7,9 +7,8 @@ authors:
 year: 2013
 venue: ESWC 2013
 category: conference
+doi: 10.1007/978-3-642-38288-8_23
 links:
-  - label: DOI
-    url: https://dx.doi.org/10.1007/978-3-642-38288-8_23
   - label: Video
     url: http://videolectures.net/eswc2013_bischof_sparql_rewriting/
   - label: Slides

@@ -1,0 +1,10 @@
+{%- comment -%}
+The DOI link of a publication, built from the bare `doi:` front-matter field.
+Usage: {%- include pub-doi.html doi=pub.doi -%}            link text "DOI" (publication list)
+       {%- include pub-doi.html doi=page.doi full=true -%}  link text is the DOI URL (detail page)
+- `doi:` holds the DOI only (10.1007/...), never a doi.org or dx.doi.org URL; the resolver prefix is added here.
+- full=true follows the Crossref display guideline: show the DOI as a full https://doi.org/ URL.
+- identifier and sameAs: the DOI resolves to the work itself. Render it once per page.
+{%- endcomment -%}
+{%- assign _doi_url = include.doi | uri_escape | prepend: "https://doi.org/" -%}
+<a property="identifier sameAs" href="{{ _doi_url }}">{% if include.full %}{{ _doi_url }}{% else %}DOI{% endif %}</a>

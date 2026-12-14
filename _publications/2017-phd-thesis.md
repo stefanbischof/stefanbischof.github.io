@@ -7,9 +7,8 @@ year: 2017
 category: thesis
 degree: PhD thesis
 venue: Vienna University of Technology, Austria
+doi: 10.34726/hss.2017.45578
 links:
-  - label: DOI
-    url: https://doi.org/10.34726/hss.2017.45578
   - label: PDF
     url: /pdf/Diss_Bischof_Stefan.pdf
   - label: Rigorosum slides

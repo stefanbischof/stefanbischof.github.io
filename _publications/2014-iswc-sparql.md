@@ -9,9 +9,8 @@ authors:
 year: 2014
 venue: ISWC 2014
 category: conference
+doi: 10.1007/978-3-319-11964-9_37
 links:
-  - label: DOI
-    url: https://dx.doi.org/10.1007/978-3-319-11964-9_37
   - label: PDF
     url: /pdf/bisc-etal-2014iswc.pdf
 abstract: |

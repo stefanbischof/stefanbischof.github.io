@@ -8,9 +8,8 @@ authors:
 year: 2011
 venue: Web Reasoning and Rule Systems
 category: conference
+doi: 10.1007/978-3-642-23580-1_17
 links:
-  - label: DOI
-    url: https://dx.doi.org/10.1007/978-3-642-23580-1_17
   - label: PDF
     url: /pdf/bisc-etal-2011RR.pdf
 abstract: |

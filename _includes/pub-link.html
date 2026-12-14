@@ -1,7 +1,7 @@
 {%- comment -%}
 One publication link with the schema.org property that matches what it points to.
 Usage: {%- include pub-link.html link=link -%}
-- DOI: identifier, and sameAs (the DOI resolves to the work itself)
+- DOIs are not links: they go in the `doi:` field and render via pub-doi.html
 - slides / video: subjectOf a typed presentation or video (they present the work)
 - code / ontology: no property (no schema.org term relates them honestly)
 - any other .pdf: encoding, a MediaObject (a file of the work, not the work)
@@ -10,9 +10,7 @@ Usage: {%- include pub-link.html link=link -%}
 {%- endcomment -%}
 {%- assign _lab = include.link.label | downcase -%}
 {%- assign _ext = include.link.url | split: '?' | first | split: '.' | last | downcase -%}
-{%- if _lab == "doi" -%}
-<a property="identifier sameAs" href="{{ include.link.url }}">{{ include.link.label }}</a>
-{%- elsif _lab contains "slides" -%}
+{%- if _lab contains "slides" -%}
 <a property="subjectOf" typeof="PresentationDigitalDocument" href="{{ include.link.url }}">{{ include.link.label }}</a>
 {%- elsif _lab == "video" -%}
 <a property="subjectOf" typeof="VideoObject" href="{{ include.link.url }}">{{ include.link.label }}</a>

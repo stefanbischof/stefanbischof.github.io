@@ -40,6 +40,8 @@ layout: default
             {% endif %} {% if page.category == "patent" and page.patent_number
             %}
             <p class="patent-number">Patent: {{ page.patent_number }}</p>
+            {% endif %} {% if page.doi %}
+            <p class="doi">DOI: {% include pub-doi.html doi=page.doi full=true %}</p>
             {% endif %} {% if page.links %}
             <nav class="pub-links" aria-label="Publication links">
                 {%- for link in page.links -%} {%- include pub-link.html link=link -%} {%- unless forloop.last -%}<span class="sep">

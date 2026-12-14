@@ -9,9 +9,8 @@ authors:
 year: 2024
 venue: ESWC 2024 Industry Track
 category: conference
+doi: 10.1007/978-3-031-78952-6_13
 links:
-  - label: DOI
-    url: https://doi.org/10.1007/978-3-031-78952-6_13
   - label: PDF
     url: https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770131.pdf
 abstract: |
