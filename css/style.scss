@@ -248,6 +248,18 @@ div[typeof] .abstract-content,
 div[typeof] summary {
   text-indent: 0;
 }
+// Publication list: the links get their own line under the citation, and a
+// line may only break between two links, never inside one ("arXiv preprint")
+// or before a separator (the separator's leading space is a &nbsp;).
+div[role="listitem"] > .pub-links {
+  display: block;
+  text-indent: 0;
+  margin-left: 0;
+  a { white-space: nowrap; }
+  // As a block it pushes the entry's inline-block ::after spacer onto a line
+  // of its own; pull that line back, as details.abstract-details:last-child does.
+  &:last-child { margin-bottom: -$baseline; }
+}
 strong {
     // Source Serif 4 at 700 ("bold") reads heavy in a serif body. 600 is the
     // semi-bold cut — clearly emphasised but not shouting. Variable-font
