@@ -1,8 +1,8 @@
 # Site settings
-title: Stefan Bischof - Knowledge Graph Researcher
+title: Stefan Bischof - Neuro-Symbolic AI and Knowledge Graphs
 email: stefan@stefanbischof.at
 description: > # this means to ignore newlines until "baseurl:"
-  Senior research scientist at Siemens AG Österreich and lecturer at IMC Krems, working on industrial knowledge graphs and semantic modelling.
+  Senior research scientist at Siemens AG Österreich and lecturer at IMC Krems, working on neuro-symbolic AI: language models combined with knowledge graphs and ontologies for industrial applications.
 baseurl: "" # the subpath of your site, e.g. /blog/
 url: "https://www.stefanbischof.at" # the base hostname & protocol for your site
 github_username:  stefanbischof

@@ -11,55 +11,61 @@ and renders as a visible space before the first word.
 
 <div class="row">
     <div class="col8">
-        <p class="lead">I build ontologies and knowledge graphs that let industrial systems in rail, manufacturing, buildings and energy share what they know.</p>
-
-        <h2>What I Do</h2>
+        <p class="lead">I work on neuro-symbolic AI for industry: combining language models and machine learning with knowledge graphs and ontologies, so that AI systems respect the engineering knowledge they depend on.</p>
 
         <p>I&rsquo;m a senior research scientist at
             <a href="https://www.siemens.at">Siemens AG Österreich</a> and
-            lecturer at <a href="https://www.imc.ac.at/">IMC Krems</a>. For over
-            a decade I&rsquo;ve worked on one problem:
-            <strong>how do we make fragmented, incompatible systems speak to
-            each other?</strong></p>
+            teach ontologies and knowledge graphs at
+            <a href="https://www.imc.ac.at/">IMC Krems</a>, in the
+            Master&rsquo;s course Knowledge Representation and Reasoning
+            and, in the summer semester, the Bachelor&rsquo;s course
+            Current Trends and Emerging Technologies.</p>
 
-        <p>Not by forcing everything into a single representation, but by
-            building semantic models that keep each system&rsquo;s strengths.
-            Some of them are public: the
+        <h2>Research</h2>
+
+        <p>Language models can now draft a product configuration or
+            suggest the cause of a production fault. In engineering that
+            is not enough: a configuration that breaks one of several
+            hundred rules cannot be built, and a diagnosis nobody can
+            check will not be used. I work on systems that check model
+            output against an explicit model of the domain, explain what
+            is wrong and correct it. Most of my recent work is on
+            <a href="/publications/2026-nesy-industrial-configuration/">industrial product configuration</a>.</p>
+
+        <p>Much neuro-symbolic research assumes that the symbolic
+            knowledge already exists. In industry it rarely does. It is in
+            documents and tools, in the heads of experienced engineers, and
+            different stakeholders often disagree about it. My research
+            question is how to acquire and maintain that knowledge: LLMs to
+            elicit constraints, OWL and description logic reasoning to find
+            contradictions, and explanations to resolve them with the
+            people involved
+            (<a href="/publications/2026-kgnesy-constraint-acquisition/">KG-NeSy 2026</a>).
+            In <a href="https://projekte.ffg.at/projekt/4641766">DG Assist</a>
+            we worked on the same problem for troubleshooting knowledge in
+            die casting.</p>
+
+        <h2>Background</h2>
+
+        <p>I did my PhD in semantic web technologies at TU Wien. Since then
+            I have built ontologies and knowledge graphs for rail,
+            manufacturing, buildings and energy, mostly for data
+            integration: getting systems that were built separately to
+            exchange data and answer questions together. Where a domain
+            already has standards, I build on them rather than replace them.
+            Public results include the
             <a href="/publications/2021-iswc-rail-topology/">Rail Topology Ontology</a>,
             the <a href="/xsparql/">XSPARQL</a> query language, the
             <a href="/publications/2017-jws-semstats/">Open City Data Pipeline</a>
             and <a href="/publications/2026-iswc-mqto/">MQTO</a>, a connector
             ontology for manufacturing quality troubleshooting.</p>
 
-        <h2>My Approach</h2>
+        <h2>Working together</h2>
 
-        <p>My work sits where three worlds meet: symbolic reasoning with
-            ontologies and knowledge graphs, the practical constraints of
-            industrial systems, and data-driven knowledge engineering, from
-            statistical ML to neuro-symbolic methods.</p>
-
-        <p>Lasting knowledge systems aren&rsquo;t imposed from above. You work
-            <em>with</em> the standards organisations maintain, respect the
-            tacit expertise in their tools, and build abstraction layers that
-            let different representations coexist.</p>
-
-        <h2>Current Focus</h2>
-
-        <p>I&rsquo;m interested in the moment tacit knowledge becomes explicit:
-            when something an experienced engineer &ldquo;just knows&rdquo; is
-            written down so that machines can reason about it and other teams
-            can use it.</p>
-
-        <p>Currently I&rsquo;m exploring how knowledge graphs and generative
-            models work together: AI speeds up capturing and validating expert
-            knowledge, while the symbolic side keeps that knowledge auditable
-            and under human control.</p>
-
-        <h2>Collaboration</h2>
-
-        <p>I&rsquo;m happy to hear about research collaborations, joint
-            projects and talk invitations on knowledge graphs in industry.
-            Write to <a href="mailto:stefan@stefanbischof.at">stefan@stefanbischof.at</a>.</p>
+        <p>I&rsquo;m interested in joint research and funded projects with
+            industrial and academic partners, and in giving talks on
+            knowledge graphs and neuro-symbolic AI in industry. Write to
+            <a href="mailto:stefan@stefanbischof.at">stefan@stefanbischof.at</a>.</p>
 
         <h2>Selected Publications</h2>
         {%- comment -%} Mark a paper with `selected: true` (and optionally
@@ -95,12 +101,12 @@ and renders as a visible space before the first word.
                 flexibility markets (<a href="https://cordis.europa.eu/project/id/101069750">CETP</a>)</li>
             <li><a href="https://cordis.europa.eu/project/id/101147225">INBLANC</a>:
                 Building lifecycle data integration (Horizon Europe)</li>
-            <li><a href="https://projekte.ffg.at/projekt/4641766">DG Assist</a>:
-                AI-assisted die-casting production (Austria FFG)</li>
         </ul>
 
         <h2>Past Projects</h2>
         <ul>
+            <li><a href="https://projekte.ffg.at/projekt/4641766">DG Assist</a>:
+                AI-assisted die-casting production (Austria FFG)</li>
             <li><a href="https://databri-x.eu/">DataBri-X</a>: European data
                 spaces infrastructure (Horizon Europe)</li>
             <li><a href="https://eu-phoenix.eu/">PHOENIX</a>: Smart building

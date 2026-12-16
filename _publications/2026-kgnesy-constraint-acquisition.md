@@ -8,6 +8,8 @@ authors:
 year: 2026
 venue: Third International Workshop on Knowledge Graphs and Neurosymbolic AI (KG-NeSy) at ISWC 2026
 category: workshop
+selected: true
+venue_short: "KG-NeSy Workshop at ISWC"
 links:
   - label: CEUR
     url: https://ceur-ws.org/Vol-4313/kgnesy-paper6.pdf
