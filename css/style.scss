@@ -644,6 +644,44 @@ textarea{
 .col2:first-child,.col3:first-child,.col4:first-child,.col6:first-child,.col8:first-child { margin-left: 0; }
 
 /* ---------------------------------------------------------------
+   paralist compact list environments (compactitem, compactenum, compactdesc).
+   pandoc converts these to <div class="compactX"> with one <p> per item —
+   no list markup.  We restore visual list appearance via CSS counters and
+   ::before pseudo-elements so items look like proper bullets / numbers.
+   --------------------------------------------------------------- */
+div.compactitem,
+div.compactenum,
+div.compactdesc {
+    margin: 0 0 0 1.75em;
+
+    > p {
+        margin-top: 0;
+        margin-bottom: 0;
+        text-indent: -1.75em;
+        padding-left: 1.75em;
+    }
+}
+
+div.compactitem > p::before {
+    content: "\2013\00a0\00a0"; // en-dash + two nbsp, matching LLNCS bullet style
+    display: inline;
+}
+
+div.compactenum {
+    counter-reset: compactenum-counter;
+
+    > p {
+        counter-increment: compactenum-counter;
+
+        &::before {
+            content: counter(compactenum-counter) ".\00a0\00a0";
+            display: inline;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}
+
+/* -----------------------------------------------------------
    Image figures (diagrams in publications). Overrides the
    pre/figure code-listing styling above so content figures don't
    inherit the monospaced font and overflow:hidden clipping.
@@ -665,6 +703,27 @@ figure img {
     max-width: 100%;
     height: auto;
     margin: 0 auto;
+}
+
+// Multi-image figures (side-by-side subfigures from LaTeX minipage/subfigure).
+// Without this, display:block stacks the images vertically even though the
+// LaTeX source placed them side-by-side with explicit width percentages.
+figure:has(img + img) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+
+    img {
+        display: inline-block;
+        margin: 0;
+        flex: 0 0 auto;
+    }
+
+    figcaption {
+        flex-basis: 100%; // always its own row, below all images
+    }
 }
 
 /* MathML — pandoc --mathml output */
@@ -1124,6 +1183,90 @@ details[open] > summary::before {
     line-height: $baseline;
     text-wrap: pretty;
     hyphens: auto;
+}
+
+/* =================================================================
+   Theorem environments — definitions, examples, propositions, etc.
+   Produced by the LaTeX-to-HTML pipeline from \begin{definition}…
+   and friends via pandoc's --div-filter / html-build.py.
+
+   Structure:
+     <div class="definition|example|proposition|…">
+       <p><span id="…"><strong class="theorem-head">Definition 5.</strong></span>
+          Body text …</p>
+     </div>
+
+   Conventions (matching mainstream academic HTML, e.g. ar5iv / HTML journals):
+   • Definitions/Theorems/Lemmas/Propositions — italic body, pale warm tint.
+   • Examples/Remarks — roman body, cool tint to contrast.
+   • Algorithms — monospaced-like, grey background, top + bottom rule.
+   • .theorem-head — small-caps sans label ("Definition 5."), never italic.
+   ================================================================= */
+
+// Shared reset — let the inner <p> carry margin.
+.definition, .theorem, .lemma, .proposition, .corollary,
+.example, .remark, .algorithm {
+    margin: $baseline 0;
+    padding: 0.55em 1em 0.55em 1em;
+    border-radius: 2px;
+    // Keep baseline rhythm: suppress top margin on first child <p>.
+    > p:first-child { margin-top: 0; }
+    > p:last-child  { margin-bottom: 0; }
+}
+
+// Italic body — Theorem family
+.definition, .theorem, .lemma, .proposition, .corollary {
+    font-style: italic;
+    background: rgba(180, 140, 60, 0.07);   // warm parchment tint
+    border-left: 3px solid rgba(180, 140, 60, 0.35);
+    // Roman inside italic for math, code, URLs.
+    code, a, .math, math { font-style: normal; }
+}
+
+// Roman body — Example / Remark
+.example, .remark {
+    font-style: normal;
+    background: rgba(60, 120, 180, 0.06);   // cool steel tint
+    border-left: 3px solid rgba(60, 120, 180, 0.28);
+}
+
+// Algorithm — grey rule box, code-like feel.
+.algorithm {
+    font-style: normal;
+    background: rgba(0, 0, 0, 0.035);
+    border-top: 1.5px solid #ccc;
+    border-bottom: 1.5px solid #ccc;
+    border-left: none;
+    border-radius: 0;
+    padding: 0.55em 1em;
+}
+
+// Theorem label ("Definition 5.", "Algorithm 1.", …)
+.theorem-head {
+    font-family: $sansfont;
+    font-size: 0.95em;
+    font-style: normal;      // override italic context from parent
+    font-weight: 600;
+    font-variant: small-caps;
+    letter-spacing: 0.01em;
+    margin-right: 0.25em;
+}
+
+/* --- Dark-mode overrides for theorem environments --- */
+@media (prefers-color-scheme: dark) {
+    .definition, .theorem, .lemma, .proposition, .corollary {
+        background: rgba(200, 155, 70, 0.08);
+        border-left-color: rgba(200, 155, 70, 0.4);
+    }
+    .example, .remark {
+        background: rgba(80, 140, 200, 0.08);
+        border-left-color: rgba(80, 140, 200, 0.35);
+    }
+    .algorithm {
+        background: rgba(255, 255, 255, 0.04);
+        border-top-color: #3d362b;
+        border-bottom-color: #3d362b;
+    }
 }
 
 /* =================================================================
