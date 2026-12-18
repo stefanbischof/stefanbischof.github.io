@@ -1,0 +1,105 @@
+# Co-author identifiers for schema.org sameAs on Person nodes in publication RDFa.
+# name: exact spelling as used in _publications/ author lists
+# orcid: bare ID (without https://orcid.org/ prefix); omit if unverified
+# dblp: full DBLP person URI
+#
+# ORCIDs sourced from: DBLP SPARQL, Springer/IOS Press paper pages, ORCID public API.
+# Entries marked "# unverified" have only one plausible ORCID match but no affiliation confirmation.
+
+- name: "Axel Polleres"
+  orcid: "0000-0001-5670-1146"
+  dblp: "https://dblp.org/pid/p/AxelPolleres"
+
+- name: "Josiane Xavier Parreira"
+  orcid: "0000-0002-3050-159X"
+  dblp: "https://dblp.org/pid/p/JosianeXavierParreira"
+
+- name: "Simon Steyskal"
+  orcid: "0000-0002-5183-2486"
+  dblp: "https://dblp.org/pid/134/9913"
+
+- name: "Gottfried Schenner"
+  orcid: "0000-0003-0096-6780"
+  dblp: "https://dblp.org/pid/58/9572"
+
+- name: "Erwin Filtz"
+  orcid: "0000-0003-3445-0504"
+  dblp: "https://dblp.org/pid/163/0239"
+
+- name: "Florian Rötzer"
+  orcid: "0000-0003-2661-5575"
+  dblp: "https://dblp.org/pid/52/664"
+
+- name: "Stephan Strommer"
+  orcid: "0009-0009-9349-9683"
+  dblp: "https://dblp.org/pid/156/0534"
+
+- name: "Nuno Lopes"
+  orcid: "0000-0002-8982-6452"
+  dblp: "https://dblp.org/pid/55/6020"
+
+- name: "Stefan Decker"
+  orcid: "0000-0001-6324-7164"
+  dblp: "https://dblp.org/pid/d/StefanDecker"
+
+- name: "Sebastian Rudolph"
+  orcid: "0000-0002-1609-2080"
+  dblp: "https://dblp.org/pid/79/6633"
+
+- name: "Markus Krötzsch"
+  orcid: "0000-0002-9172-2601"
+  dblp: "https://dblp.org/pid/85/782"
+
+- name: "Thomas Krennwallner"
+  orcid: "0000-0001-7523-3202"
+  dblp: "https://dblp.org/pid/07/2478"
+
+- name: "Andreas Harth"
+  orcid: "0000-0002-0702-510X"
+  dblp: "https://dblp.org/pid/h/AndreasHarth"
+
+- name: "Andreas Falkner"
+  orcid: "0000-0002-2894-3284"
+  dblp: "https://dblp.org/pid/83/9575"
+
+- name: "Richard Comploi-Taupe"
+  orcid: "0000-0001-7639-1616"
+  dblp: "https://dblp.org/pid/185/3623"
+
+- name: "Robert David"
+  orcid: "0000-0002-3244-5341"
+  dblp: "https://dblp.org/pid/173/3493-1"
+
+- name: "Thorben Iggena"
+  orcid: "0000-0001-8309-5620"
+  dblp: "https://dblp.org/pid/178/8227"
+
+- name: "Daniele Dell'Aglio"
+  orcid: "0000-0003-4904-2511"
+  dblp: "https://dblp.org/pid/57/8026"
+
+# unverified — only plausible ORCID candidate, no affiliation confirmation
+- name: "Patrik Schneider"
+  orcid: "0000-0003-2973-5097"  # unverified
+  dblp: "https://dblp.org/pid/62/10288"
+
+- name: "Lukas Krammer"
+  orcid: "0000-0003-4568-8016"  # unverified
+  dblp: "https://dblp.org/pid/128/0788"
+
+# ORCID ambiguous — two candidates, please verify and add orcid:
+- name: "Danilo Valerio"
+  dblp: "https://dblp.org/pid/268/2935"
+
+- name: "Christoph Martin"
+  dblp: "https://dblp.org/pid/156/0264"
+
+# DBLP only — no ORCID found
+- name: "Benedikt Kämpgen"
+  dblp: "https://dblp.org/pid/45/7963"
+
+- name: "Herwig Schreiner"
+  dblp: "https://dblp.org/pid/08/3199"
+
+- name: "Andreas Fernbach"
+  dblp: "https://dblp.org/pid/128/0788"

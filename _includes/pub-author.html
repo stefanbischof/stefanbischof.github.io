@@ -3,6 +3,7 @@ One publication author as a schema.org Person.
 Usage: {%- include pub-author.html author=author -%}
 The site owner (any spelling in _data/person.yml) gets the person IRI that foaf.rdf
 defines, plus sameAs to ORCID and DBLP, so every paper links to one person node.
+Co-authors with known identifiers are looked up in _data/coauthors.yml.
 {%- endcomment -%}
 {%- assign _p = site.data.person -%}
 {%- if include.author == _p.name or _p.name_variants contains include.author -%}
@@ -10,5 +11,13 @@ defines, plus sameAs to ORCID and DBLP, so every paper links to one person node.
 {%- for _s in _p.same_as -%}{%- if _s contains "orcid.org" or _s contains "dblp.org" -%}<link property="sameAs" href="{{ _s }}" />{%- endif -%}{%- endfor -%}
 </span>
 {%- else -%}
+{%- assign _ca = site.data.coauthors | where: "name", include.author | first -%}
+{%- if _ca -%}
+<span property="author" typeof="Person"><span property="name">{{- include.author -}}</span>
+{%- if _ca.orcid -%}<link property="sameAs" href="https://orcid.org/{{ _ca.orcid }}" />{%- endif -%}
+{%- if _ca.dblp -%}<link property="sameAs" href="{{ _ca.dblp }}" />{%- endif -%}
+</span>
+{%- else -%}
 <span property="author" typeof="Person"><span property="name">{{- include.author -}}</span></span>
+{%- endif -%}
 {%- endif -%}
